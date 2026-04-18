@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20X HACKER - VIP AI TOOL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+        
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+        #site-frame { width: 100%; height: 100%; border: none; }
+
+        .hacker-box {
+            width: 155px;
+            background: rgba(0, 0, 0, 0.92);
+            border: 1.5px solid #00f2ff;
+            border-radius: 12px;
+            position: absolute;
+            top: 60px; left: 20px;
+            padding: 10px 4px;
+            text-align: left;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.7), inset 0 0 10px rgba(0, 242, 255, 0.4);
+            cursor: move;
+            z-index: 1000000;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* লোগো ও নামের মধ্যে সামান্য সুন্দর গ্যাপ রাখা হয়েছে */
+        .header { display: flex; align-items: center; justify-content: flex-start; gap: 6px; margin-bottom: 8px; padding-left: 5px; }
+        .logo-glow {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            border: 1.2px solid #00f2ff;
+            box-shadow: 0 0 8px #00f2ff;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .logo-glow img { width: 100%; height: 100%; object-fit: cover; }
+        .title { color: #00f2ff; font-weight: bold; font-size: 9px; font-family: 'Orbitron', sans-serif; }
+
+        /* লাইভ লেখাটির পজিশন ঠিক করা হয়েছে */
+        .live-badge {
+            color: #ff0000;
+            font-size: 7px;
+            border: 1px solid #ff0000;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+            position: absolute; top: 8px; right: 6px;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+        .label { color: #555; font-size: 7px; margin-top: 10px; text-transform: uppercase; padding-left: 8px; text-align: left; }
+        
+        .timer-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px; color: #ffcc00; font-weight: bold;
+            margin: 5px auto; border: 1px solid #333; border-radius: 5px; padding: 4px;
+            text-align: center; width: 85%;
+        }
+
+        .result-glow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 30px; font-weight: 900; color: #fff;
+            margin: 8px 0; text-align: center;
+            text-shadow: 0 0 10px #fff, 0 0 20px #00f2ff, 0 0 40px #00f2ff;
+        }
+
+        .input-style { width: 85%; padding: 5px; background: #111; border: 1.2px solid #00f2ff; border-radius: 5px; color: #fff; margin: 0 auto 6px; display: block; font-size: 10px; text-align: center; }
+        .btn-style { width: 88%; padding: 8px; background: linear-gradient(180deg, #00c3ff, #005f7a); border: none; border-radius: 5px; font-weight: bold; cursor: pointer; color: #000; font-size: 10px; display: block; margin: 0 auto; }
+        
+        /* আইডি সেকশন উজ্জ্বল সবুজ কালার করা হয়েছে */
+        .id-footer { font-size: 7px; color: #00ff00; font-weight: bold; margin-top: 5px; padding-left: 8px; text-align: left; text-shadow: 0 0 5px #00ff00; }
+    </style>
+</head>
+<body>
+
+<iframe id="site-frame" src="https://bdwin24.bet/login"></iframe>
+
+<div class="hacker-box" id="dragBox">
+    <div class="live-badge">LIVE</div>
+    <div class="header">
+        <div class="logo-glow">
+            <img src="https://i.ibb.co.com/QFzKXSGG/IMG-20260227-190158-859.jpg" alt="20X">
+        </div>
+        <div class="title">20X Ai HACKER</div>
+    </div>
+
+    <div id="loginSection">
+        <input type="password" id="key" class="input-style" placeholder="ACCESS KEY">
+        <button onclick="activateApp()" class="btn-style">ACTIVATE AI</button>
+    </div>
+
+    <div id="hackSection" style="display:none;">
+        <div class="label">TIME LEVEL</div>
+        <div class="timer-display" id="clock">--</div>
+        <div class="label" style="color:#00f2ff;">AI PREDICTION</div>
+        <div class="result-glow" id="prediction">WAIT</div>
+        <div class="id-footer">ID: 668230</div>
+    </div>
+</div>
+
+<script>
+    const el = document.getElementById("dragBox");
+    let xOffset = 0, yOffset = 0, active = false, initialX, initialY;
+
+    el.addEventListener("touchstart", (e) => { active = true; initialX = e.touches[0].clientX - xOffset; initialY = e.touches[0].clientY - yOffset; }, false);
+    document.addEventListener("touchend", () => active = false, false);
+    document.addEventListener("touchmove", (e) => {
+        if (active) {
+            e.preventDefault();
+            xOffset = e.touches[0].clientX - initialX;
+            yOffset = e.touches[0].clientY - initialY;
+            el.style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0)`;
+        }
+    }, {passive: false});
+
+    function activateApp() {
+        if(document.getElementById('key').value === "ONLYVIP99") {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('hackSection').style.display = 'block';
+            startSync();
+        }
+    }
+
+    function startSync() {
+        setInterval(() => {
+            let now = new Date();
+            let timeLeft = 30 - (now.getSeconds() % 30);
+            document.getElementById('clock').innerText = timeLeft < 10 ? "0" + timeLeft : timeLeft;
+            if (timeLeft === 30 || timeLeft === 1) {
+                document.getElementById('prediction').innerText = Math.random() > 0.5 ? "BIG" : "SMALL";
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
